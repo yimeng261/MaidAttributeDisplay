@@ -279,7 +279,7 @@ public class MaidAttributeScreen extends AbstractMaidContainerGui<MaidAttributeC
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollY) {
-        if (!isTaskListOpen() && isInsideGroupBar(mouseX, mouseY)) {
+        if (isInsideGroupBar(mouseX, mouseY)) {
             List<MaidAttributeGroup> groups = getDisplayGroups();
             if (groups.size() > GROUP_BUTTON_VISIBLE) {
                 int direction = scrollY > 0 ? -1 : 1;
@@ -291,7 +291,7 @@ public class MaidAttributeScreen extends AbstractMaidContainerGui<MaidAttributeC
                 }
             }
         }
-        if (!isTaskListOpen() && isInsideAttributeList(mouseX, mouseY)) {
+        if (isInsideAttributeList(mouseX, mouseY)) {
             MaidAttributeGroup selectedGroup = getSelectedGroup();
             int pageCount = getPageCount(selectedGroup);
             if (pageCount > 1) {
